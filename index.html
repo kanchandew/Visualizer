@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bubble Sort Visualizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Jura", sans-serif;
+        overflow-x: hidden;
+      }
+
+      .bar {
+        transition: all 0.3s ease;
+      }
+
+      .comparing {
+        background-color: #ef4444 !important;
+      }
+
+      .sorted {
+        background-color: #10b981 !important;
+      }
+
+      .navbar-blur {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .hero-overlay {
+        background: rgba(0, 0, 0, 0.6);
+      }
+
+      .video-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+      }
+
+      .complexity-table {
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 0.5rem;
+        overflow: hidden;
+      }
+
+      .complexity-table th,
+      .complexity-table td {
+        padding: 0.75rem;
+        text-align: center;
+      }
+
+      .complexity-table th {
+        background-color: #1e293b;
+        color: white;
+      }
+
+      .complexity-table tr:nth-child(even) {
+        background-color: #f1f5f9;
+      }
+
+      .complexity-table tr:nth-child(odd) {
+        background-color: #e2e8f0;
+      }
+
+      .array-container {
+        min-height: 300px;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 text-gray-800">
+    <!-- Navigation Bar -->
+    <nav class="navbar-blur fixed w-full z-50 bg-white/80 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+          <div class="flex items-center">
+            <div class="flex-shrink-0 flex items-center">
+              <div
+                class="h-8 w-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold"
+              >
+                BS
+              </div>
+              <span class="ml-2 text-xl font-bold">BubbleSort</span>
+            </div>
+          </div>
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-4">
+              <a
+                href="#about"
+                class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-100 hover:text-indigo-800 transition"
+                >About</a
+              >
+              <a
+                href="#visualizer"
+                class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-100 hover:text-indigo-800 transition"
+                >Visualizer</a
+              >
+              <a
+                href="#complexity"
+                class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-100 hover:text-indigo-800 transition"
+                >Complexity</a
+              >
+            </div>
+          </div>
+          <div class="-mr-2 flex md:hidden">
+            <button
+              type="button"
+              class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-100 focus:outline-none"
+            >
+              <svg
+                class="h-6 w-6"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div
+      class="relative h-screen flex items-center justify-center overflow-hidden"
+    >
+      <video autoplay loop muted playsinline class="video-background">
+        <source
+          src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-a-network-of-numbers-18947-large.mp4"
+          type="video/mp4"
+        />
+      </video>
+      <div class="hero-overlay absolute inset-0"></div>
+      <div class="relative z-10 px-4 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+          Bubble Sort Visualizer
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+          Understand the Bubble Sort algorithm through interactive
+          visualization. Watch how elements compare and swap to sort an array.
+        </p>
+        <div class="mt-10">
+          <a
+            href="#visualizer"
+            class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105"
+          >
+            Start Visualizing
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">
+            What is Bubble Sort?
+          </h2>
+          <div class="w-20 h-1 bg-indigo-600 mx-auto"></div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <p class="text-lg text-gray-600 mb-6">
+              Bubble Sort is one of the simplest sorting algorithms that works
+              by repeatedly swapping adjacent elements if they are in the wrong
+              order. This process is repeated until the entire array is sorted.
+            </p>
+            <p class="text-lg text-gray-600 mb-6">
+              The algorithm gets its name because smaller elements "bubble" to
+              the top of the list (beginning of the array) while larger elements
+              sink to the bottom (end of the array) with each iteration.
+            </p>
+            <p class="text-lg text-gray-600">
+              While easy to understand and implement, Bubble Sort is not
+              suitable for large datasets as its average and worst-case time
+              complexity is O(n²), where n is the number of items being sorted.
+            </p>
+          </div>
+          <div class="bg-gray-100 p-8 rounded-xl">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">
+              How Bubble Sort Works:
+            </h3>
+            <ol class="list-decimal pl-6 space-y-4 text-gray-700">
+              <li>Start with the first element of the array.</li>
+              <li>Compare it with the next element.</li>
+              <li>
+                If the current element is greater than the next, swap them.
+              </li>
+              <li>Move to the next pair and repeat the comparison.</li>
+              <li>
+                After the first pass, the largest element will be at the end.
+              </li>
+              <li>
+                Repeat the process for the remaining elements (excluding the
+                already sorted ones).
+              </li>
+              <li>Continue until no more swaps are needed.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complexity Section -->
+    <section id="complexity" class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">
+            Time & Space Complexity
+          </h2>
+          <div class="w-20 h-1 bg-indigo-600 mx-auto"></div>
+        </div>
+        <div class="flex justify-center">
+          <table class="complexity-table shadow-lg w-full max-w-2xl">
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Time Complexity</th>
+                <th>Space Complexity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Best Case</td>
+                <td>O(n)</td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Average Case</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Worst Case</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-12 max-w-3xl mx-auto">
+          <div class="bg-indigo-50 p-6 rounded-lg border-l-4 border-indigo-600">
+            <h3 class="text-xl font-bold text-indigo-800 mb-3">
+              Complexity Analysis
+            </h3>
+            <p class="text-gray-700">
+              <span class="font-semibold">Best Case (O(n)):</span> Occurs when
+              the array is already sorted. The algorithm makes one pass through
+              the array without any swaps.
+            </p>
+            <p class="text-gray-700 mt-2">
+              <span class="font-semibold">Average & Worst Case (O(n²)):</span>
+              For each element, we compare it with all other elements, leading
+              to n*(n-1)/2 comparisons.
+            </p>
+            <p class="text-gray-700 mt-2">
+              <span class="font-semibold">Space Complexity (O(1)):</span> Bubble
+              Sort is an in-place algorithm, meaning it doesn't require
+              additional storage space beyond the original array.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visualizer Section -->
+    <section id="visualizer" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">
+            Bubble Sort Visualizer
+          </h2>
+          <div class="w-20 h-1 bg-indigo-600 mx-auto"></div>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="mb-8 flex space-x-4">
+            <button
+              id="generateArray"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded transition"
+            >
+              Generate New Array
+            </button>
+            <button
+              id="startSort"
+              class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded transition"
+            >
+              Start Sorting
+            </button>
+            <button
+              id="resetArray"
+              class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-6 rounded transition"
+            >
+              Reset
+            </button>
+          </div>
+
+          <div
+            class="w-full array-container flex items-end justify-center px-4 py-8 bg-gray-50 rounded-xl mb-8"
+            id="arrayContainer"
+          >
+            <!-- Array bars will be inserted here by JavaScript -->
+          </div>
+
+          <div class="w-full max-w-2xl bg-gray-100 p-6 rounded-lg">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">
+              Algorithm Status
+            </h3>
+            <div id="status" class="text-gray-700">
+              Ready to begin. Click "Generate New Array" to create a random
+              array, then "Start Sorting" to visualize the algorithm.
+            </div>
+            <div class="mt-4 flex items-center space-x-4">
+              <div class="flex items-center">
+                <div class="w-4 h-4 bg-indigo-600 mr-2"></div>
+                <span>Normal</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-4 h-4 bg-red-500 mr-2"></div>
+                <span>Comparing</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-4 h-4 bg-green-500 mr-2"></div>
+                <span>Sorted</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <div class="flex items-center mb-4">
+              <div
+                class="h-8 w-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold"
+              >
+                BS
+              </div>
+              <span class="ml-2 text-xl font-bold">BubbleSort Visualizer</span>
+            </div>
+            <p class="text-gray-400">
+              An interactive tool to understand and visualize the Bubble Sort
+              algorithm.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#about"
+                  class="text-gray-400 hover:text-white transition"
+                  >About Bubble Sort</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#complexity"
+                  class="text-gray-400 hover:text-white transition"
+                  >Complexity Analysis</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#visualizer"
+                  class="text-gray-400 hover:text-white transition"
+                  >Visualizer Tool</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Contributors</h3>
+            <ul class="text-gray-400 space-y-2">
+              <li>Developer: Kanchan Dewangan</li>
+              <li>Email: kanchandew0311@gmail.com</li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400"
+        >
+          <p>&copy; 2023 BubbleSort Visualizer. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Array and sorting variables
+        let array = [];
+        let sorting = false;
+        let animationSpeed = 50; // ms
+
+        // DOM elements
+        const arrayContainer = document.getElementById("arrayContainer");
+        const generateArrayBtn = document.getElementById("generateArray");
+        const startSortBtn = document.getElementById("startSort");
+        const resetArrayBtn = document.getElementById("resetArray");
+        const statusElement = document.getElementById("status");
+
+        // Generate random array
+        function generateArray() {
+          if (sorting) return;
+
+          array = [];
+          arrayContainer.innerHTML = "";
+
+          const arraySize = Math.floor(Math.random() * 15) + 10; // 10-24 elements
+          const containerWidth = arrayContainer.clientWidth;
+          const maxBarHeight = 200;
+
+          for (let i = 0; i < arraySize; i++) {
+            array.push(Math.floor(Math.random() * maxBarHeight) + 10);
+          }
+
+          renderArray();
+          statusElement.textContent = `Generated new array with ${arraySize} elements. Click "Start Sorting" to begin.`;
+        }
+
+        // Render array as bars
+        function renderArray() {
+          arrayContainer.innerHTML = "";
+          const maxValue = Math.max(...array);
+          const containerWidth = arrayContainer.clientWidth;
+          const barWidth = Math.min(
+            30,
+            (containerWidth - array.length * 2) / array.length
+          );
+
+          array.forEach((value, index) => {
+            const bar = document.createElement("div");
+            bar.className = "bar bg-indigo-600 mx-1 inline-block";
+            bar.style.width = `${barWidth}px`;
+            bar.style.height = `${(value / maxValue) * 200}px`;
+            bar.setAttribute("data-value", value);
+            bar.setAttribute("data-index", index);
+
+            // Add value label for larger screens
+            if (window.innerWidth > 768) {
+              const label = document.createElement("div");
+              label.className = "text-center text-xs mt-1";
+              label.textContent = value;
+              bar.appendChild(label);
+            }
+
+            arrayContainer.appendChild(bar);
+          });
+        }
+
+        // Bubble sort algorithm with visualization
+        async function bubbleSort() {
+          if (sorting) return;
+          sorting = true;
+          startSortBtn.disabled = true;
+          generateArrayBtn.disabled = true;
+
+          const bars = document.querySelectorAll(".bar");
+          const len = array.length;
+          let swapped;
+
+          for (let i = 0; i < len - 1; i++) {
+            swapped = false;
+            statusElement.textContent = `Pass ${i + 1}: Comparing elements...`;
+
+            for (let j = 0; j < len - i - 1; j++) {
+              // Highlight current elements being compared
+              bars[j].classList.add("comparing");
+              bars[j + 1].classList.add("comparing");
+
+              await new Promise((resolve) =>
+                setTimeout(resolve, animationSpeed)
+              );
+
+              if (array[j] > array[j + 1]) {
+                // Swap elements
+                [array[j], array[j + 1]] = [array[j + 1], array[j]];
+                swapped = true;
+
+                // Update status
+                statusElement.textContent = `Pass ${i + 1}: Swapping ${
+                  array[j]
+                } and ${array[j + 1]}`;
+
+                // Animate swap
+                bars[j].style.height = `${
+                  (array[j] / Math.max(...array)) * 200
+                }px`;
+                bars[j + 1].style.height = `${
+                  (array[j + 1] / Math.max(...array)) * 200
+                }px`;
+
+                if (window.innerWidth > 768) {
+                  bars[j].firstChild.textContent = array[j];
+                  bars[j + 1].firstChild.textContent = array[j + 1];
+                }
+
+                await new Promise((resolve) =>
+                  setTimeout(resolve, animationSpeed)
+                );
+              }
+
+              // Remove comparison highlight
+              bars[j].classList.remove("comparing");
+              bars[j + 1].classList.remove("comparing");
+
+              // Mark as sorted if in final position
+              if (j === len - i - 2) {
+                bars[j + 1].classList.add("sorted");
+              }
+            }
+
+            if (!swapped) break;
+          }
+
+          // Mark all bars as sorted when done
+          bars.forEach((bar) => bar.classList.add("sorted"));
+
+          statusElement.textContent =
+            "Sorting complete! The array is now fully sorted.";
+          sorting = false;
+          startSortBtn.disabled = false;
+          generateArrayBtn.disabled = false;
+        }
+
+        // Reset array to initial state
+        function resetArray() {
+          if (sorting) return;
+
+          const bars = document.querySelectorAll(".bar");
+          bars.forEach((bar) => {
+            bar.classList.remove("comparing", "sorted");
+            bar.style.backgroundColor = "";
+          });
+
+          statusElement.textContent =
+            'Ready to begin. Click "Generate New Array" to create a random array, then "Start Sorting" to visualize the algorithm.';
+        }
+
+        // Event listeners
+        generateArrayBtn.addEventListener("click", generateArray);
+        startSortBtn.addEventListener("click", bubbleSort);
+        resetArrayBtn.addEventListener("click", resetArray);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute("href");
+            if (targetId === "#") return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+
+        // Generate initial array
+        generateArray();
+
+        // Responsive adjustments
+        window.addEventListener("resize", function () {
+          if (!sorting) {
+            renderArray();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
